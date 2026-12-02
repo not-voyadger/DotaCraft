@@ -31,6 +31,7 @@ public final class DotaCraft extends JavaPlugin {
     private ObjectiveManager objectiveManager;
     private HealthBarManager healthBarManager;
     private CreepLaneManager creepLaneManager;
+    private MapTargetManager mapTargetManager;
 
     @Override
     public void onEnable() {
@@ -46,6 +47,7 @@ public final class DotaCraft extends JavaPlugin {
         this.objectiveManager = new ObjectiveManager();
         this.healthBarManager = new HealthBarManager();
         this.creepLaneManager = new CreepLaneManager(this);
+        this.mapTargetManager = new MapTargetManager();
 
         getServer().getPluginManager().registerEvents(new AbilityListener(heroManager), this);
         getServer().getPluginManager().registerEvents(new AttackManager(), this);
@@ -54,6 +56,7 @@ public final class DotaCraft extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new CourierListener(), this);
         getServer().getPluginManager().registerEvents(new ChatListener(), this);
         getServer().getPluginManager().registerEvents(this.creepLaneManager, this);
+        getServer().getPluginManager().registerEvents(this.mapTargetManager, this);
 
         this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             event.registrar().register("dotatest", "Test command", new CommandDotaTest(heroManager));
@@ -139,4 +142,6 @@ public final class DotaCraft extends JavaPlugin {
     public HealthBarManager getHealthBarManager() { return healthBarManager; }
 
     public CreepLaneManager getCreepLaneManager() { return creepLaneManager; }
+
+    public MapTargetManager getMapTargetManager() { return mapTargetManager; }
 }

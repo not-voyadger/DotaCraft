@@ -2,6 +2,8 @@ package com.dotaCraft.Hero.impl.invoker;
 
 import com.dotaCraft.Ability.Ability;
 import com.dotaCraft.Hero.Hero;
+import com.dotaCraft.Manager.HeroManager;
+import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -28,7 +30,7 @@ public class Invoke extends Ability {
         // WWE - Alacrity
         //SPELL_RECIPES.put("WWE", Alacrity::new);
         // EEE - Sun Strike
-        //SPELL_RECIPES.put("EEE", SunStrike::new);
+        SPELL_RECIPES.put("EEE", SunStrike::new);
         // EEQ - Forge Spirit
         SPELL_RECIPES.put("EEQ", ForgeSpirits::new);
         // EEW - Chaos Meteor
@@ -69,8 +71,10 @@ public class Invoke extends Ability {
 
         Queue<Ability> activeOrbs = invoker.getActiveOrbs();
 
+        Player player = hero.getPlayer();
+        player.getWorld().playSound(player.getLocation(), "dotacraft:invoker.invoke", 0.5f, 1.0f);
+
         if (activeOrbs.size() < 3) {
-            // cast sound
             return true;
         }
 

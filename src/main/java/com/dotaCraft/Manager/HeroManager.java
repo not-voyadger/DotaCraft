@@ -1,6 +1,7 @@
 package com.dotaCraft.Manager;
 
 import com.dotaCraft.Ability.Ability;
+import com.dotaCraft.DotaCraft;
 import com.dotaCraft.Hero.Hero;
 import com.dotaCraft.Hero.impl.axe.Axe;
 import com.dotaCraft.Hero.impl.crystal_maiden.CrystalMaiden;
@@ -8,8 +9,12 @@ import com.dotaCraft.Hero.impl.invoker.Invoker;
 import com.dotaCraft.Hero.impl.lion.Lion;
 import com.dotaCraft.Hero.impl.pudge.Pudge;
 import com.dotaCraft.Hero.impl.shadow_fiend.ShadowFiend;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -46,6 +51,10 @@ public class HeroManager {
         Function factory = (Function) heroFactories.get(heroId.toLowerCase());
         if (factory == null) return null;
 
+        if (DotaCraft.getInstance().getMapTargetManager() != null) {
+            DotaCraft.getInstance().getMapTargetManager().cancelSession(player, false);
+        }
+
         unregisterHero(player);
 
         IconManager.clearPlayer(player);
@@ -54,6 +63,15 @@ public class HeroManager {
         registerHero(player, hero);
 
         hero.updateSpeedAttribute();
+
+        ItemStack qTriggerItem = new ItemStack(Material.STRUCTURE_VOID);
+        ItemMeta meta = qTriggerItem.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Component.empty());
+            qTriggerItem.setItemMeta(meta);
+        }
+        player.getInventory().setItem(8, qTriggerItem);
+        player.getInventory().setHeldItemSlot(8);
 
         if (heroBarManager != null) {
             heroBarManager.createBars(player, hero);

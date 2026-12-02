@@ -95,7 +95,7 @@ public class DamageManager {
 
         if (finalDamage <= 0) return 0;
 
-        Bukkit.getLogger().info("Target entity type: " + target.getType());
+        //Bukkit.getLogger().info("Target entity type: " + target.getType());
 
         if (targetHero != null) {
             targetHero.setCurrentHealth((int) Math.max(0, targetHero.getCurrentHealth() - finalDamage));

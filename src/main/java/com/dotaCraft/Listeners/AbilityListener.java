@@ -2,6 +2,7 @@ package com.dotaCraft.Listeners;
 
 import com.dotaCraft.Bind.BindTrigger;
 import com.dotaCraft.Bind.PlayerBinds;
+import com.dotaCraft.DotaCraft;
 import com.dotaCraft.Hero.Hero;
 import com.dotaCraft.Manager.HeroManager;
 import org.bukkit.entity.Player;
@@ -36,6 +37,11 @@ public class AbilityListener implements Listener {
         Hero hero = HeroManager.getHero(player);
         if (hero == null) return;
 
+        if (DotaCraft.getInstance().getMapTargetManager().isTargeting(player)) {
+            event.setCancelled(true);
+            return;
+        }
+
         BindTrigger trigger = switch (event.getNewSlot()) {
             case 0 -> BindTrigger.SLOT_1;
             case 1 -> BindTrigger.SLOT_2;
@@ -65,14 +71,22 @@ public class AbilityListener implements Listener {
         if (hero == null) return;
 
         event.setCancelled(true);
+
+        if (com.dotaCraft.DotaCraft.getInstance().getMapTargetManager().isTargeting(player)) {
+            return;
+        }
+
         PlayerBinds binds = getBinds(player);
-        //handleTrigger(hero, binds.getBindTarget(BindTrigger.PRESS_Q));
-        com.dotaCraft.UI.GoldFrameGUI.openCourierMenu(player);
+        handleTrigger(hero, binds.getBindTarget(BindTrigger.PRESS_Q));
+        // Убрано открытие меню курьера, чтобы не сбивать каст
     }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onSwap(PlayerSwapHandItemsEvent event) {
         Player player = event.getPlayer();
+
+        if (DotaCraft.getInstance().getMapTargetManager().isTargeting(player)) { event.setCancelled(true); return; }
+
         Hero hero = HeroManager.getHero(player);
         if (hero == null) return;
 

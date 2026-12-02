@@ -9,12 +9,14 @@ public class ModelEngineHook {
 
     public static ActiveModel applyModel(LivingEntity entity, String modelId, float scale) {
         ModeledEntity modeledEntity = ModelEngineAPI.createModeledEntity(entity);
+        modeledEntity.setBaseEntityVisible(false);
         ActiveModel activeModel = ModelEngineAPI.createActiveModel(modelId);
 
         if (activeModel != null && modeledEntity != null) {
             activeModel.setScale(scale);
 
             modeledEntity.addModel(activeModel, true);
+            activeModel.setCanHurt(true);
             return activeModel;
         }
         return null;

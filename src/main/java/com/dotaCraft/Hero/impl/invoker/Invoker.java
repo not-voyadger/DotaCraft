@@ -128,18 +128,17 @@ public class Invoker extends Hero {
     }
 
     public void invokeSpell(Ability newSpell) {
-        Ability currentSlot3 = getAbilityInSlot(3);
+        Ability currentSlot4 = getAbilityInSlot(4); //q
 
-        if (currentSlot3 != null && currentSlot3.getClass().equals(newSpell.getClass())) {
+        if (currentSlot4 != null && currentSlot4.getClass().equals(newSpell.getClass())) {
             return;
         }
 
-        // check slots:
-        if (currentSlot3 != null) {
-            addAbility(4, currentSlot3);
+        if (currentSlot4 != null) {
+            addAbility(5, currentSlot4);
         }
 
-        addAbility(3, newSpell);
+        addAbility(4, newSpell);
 
         getPlayer().sendMessage("§a[Invoke] §fNew ability added : §e" + newSpell.getClass().getSimpleName());
     }

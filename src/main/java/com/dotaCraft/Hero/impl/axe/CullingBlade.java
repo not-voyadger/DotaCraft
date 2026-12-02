@@ -4,9 +4,9 @@ import com.dotaCraft.Ability.Ability;
 import com.dotaCraft.Hero.Hero;
 import com.dotaCraft.Manager.DamageManager;
 import com.dotaCraft.Manager.IconManager;
-import org.bukkit.Color;
-import org.bukkit.Location;
-import org.bukkit.Particle;
+import com.ticxo.modelengine.api.model.ActiveModel;
+import org.bukkit.*;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
@@ -16,6 +16,7 @@ public class CullingBlade extends Ability {
     public static final String STACKS_ICON = "";
     private int stackCount = 0;
     Particle.DustOptions redDust = new Particle.DustOptions(Color.fromRGB(255, 0, 0), 0.6f);
+    BlockData dirtData = Material.DIRT.createBlockData();
 
 
     public CullingBlade() {
@@ -44,6 +45,7 @@ public class CullingBlade extends Ability {
 
     @Override
     public boolean cast(Hero hero) {
+        World world = hero.getPlayer().getWorld();
         Player player = hero.getPlayer();
         double range = this.getCastRange(hero.getLevel());
 
@@ -58,6 +60,15 @@ public class CullingBlade extends Ability {
         if (result == null || !(result.getHitEntity() instanceof LivingEntity targetEntity)) {
             return false;
         }
+
+        if (hero instanceof Axe axe) {
+            ActiveModel model = axe.getActiveModel();
+            if (model != null && model.getAnimationHandler() != null) {
+                model.getAnimationHandler().playAnimation("culling_blade", 0.1, 0.1, 1.0, true);
+            }
+        }
+
+        //TODO: sound here
 
         startCastWithPoint(hero, () -> {
 
@@ -82,11 +93,12 @@ public class CullingBlade extends Ability {
             IconManager.spawnPositiveIconWithStack(player, STACKS_ICON, stackCount);
 
             Location loc = targetEntity.getLocation().add(0, 0.2, 0);
+            targetEntity.getWorld().spawnParticle(Particle.DUST_PILLAR, loc, 100, 1.5, 0.2, 1.5, 0.5, dirtData);
             targetEntity.getWorld().spawnParticle(Particle.DUST, loc, 100, 1, 1, 1, 0.1, redDust);
             //successful sound
         }
 
-        //normal sound
+        //axe break sound
         return true;
     }
 }

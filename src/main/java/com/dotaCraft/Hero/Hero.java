@@ -139,8 +139,6 @@ public abstract class Hero {
     }
     // ------ Game loop ------
 
-    double hpRegen = getHealthRegen() / 20.0;
-    double manaRegen = (baseManaRegen + (getIntellect() * 0.05)) / 20.0;
     double goldPerTick = 90.0 / 1200.0;
     double xpPerTick = 50.0 / 1200.0;
 
@@ -151,6 +149,9 @@ public abstract class Hero {
             if (innateAbility != null && innateAbility.getAbilityLevel() > 0) {
                 innateAbility.onTick(this);
             }
+
+            double hpRegen = getHealthRegen() / 20.0;
+            double manaRegen = (baseManaRegen + (getIntellect() * 0.05)) / 20.0;
 
             addHealth(hpRegen);
             addMana(manaRegen);
@@ -274,7 +275,7 @@ public abstract class Hero {
         // Default behavior for Melee heroes.
     }
 
-    protected void onProjectileHit(Entity target, double damage) {
+        protected void onProjectileHit(Entity target, double damage) {
         boolean isObjective = target instanceof Interaction || isTargetObjective(target);
         boolean isLowGround = !isObjective && (target.getLocation().getY() - player.getLocation().getY() > 0.5);
         boolean isMiss = isLowGround && ThreadLocalRandom.current().nextInt(100) < 25;
