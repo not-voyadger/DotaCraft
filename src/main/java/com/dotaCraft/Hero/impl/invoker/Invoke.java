@@ -20,7 +20,7 @@ public class Invoke extends Ability {
         // QQQ - Cold Snap
         //SPELL_RECIPES.put("QQQ", ColdSnap::new);
         // QQW - Ghost Walk
-        //SPELL_RECIPES.put("QQW", GhostWalk::new);
+        SPELL_RECIPES.put("QQW", GhostWalk::new);
         // QQE - Ice Wall
         //SPELL_RECIPES.put("EQQ", IceWall::new);
         // WWW - EMP

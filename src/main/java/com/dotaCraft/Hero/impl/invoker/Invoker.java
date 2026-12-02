@@ -146,4 +146,19 @@ public class Invoker extends Hero {
     public Queue<Ability> getActiveOrbs() {
         return activeOrbs;
     }
+
+    public int getQuasLevel() {
+        Ability quas = getAbilityInSlot(0);
+        return (quas != null) ? quas.getAbilityLevel() : 0;
+    }
+
+    public int getWexLevel() {
+        Ability wex = getAbilityInSlot(1);
+        return (wex != null) ? wex.getAbilityLevel() : 0;
+    }
+
+    public int getExortLevel() {
+        Ability exort = getAbilityInSlot(2);
+        return (exort != null) ? exort.getAbilityLevel() : 0;
+    }
 }
