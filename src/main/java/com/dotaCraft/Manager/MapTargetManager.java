@@ -156,7 +156,7 @@ public class MapTargetManager implements Listener {
             float deltaYaw = normalizeAngle(newYaw - session.lastYaw);
             float deltaPitch = newPitch - session.lastPitch;
 
-            double sensitivity = 3.0;
+            double sensitivity = 0.5;
             session.exactMapX = Math.max(-128.0, Math.min(127.0, session.exactMapX + deltaYaw * sensitivity));
             session.exactMapZ = Math.max(-128.0, Math.min(127.0, session.exactMapZ + deltaPitch * sensitivity));
 

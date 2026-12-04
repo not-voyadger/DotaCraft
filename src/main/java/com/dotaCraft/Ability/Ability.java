@@ -20,6 +20,7 @@ public abstract class Ability {
     public enum DamageTypes { PHYSICAL, MAGICAL, PURE, NONE }
     public enum TargetTypes { ALLY, ENEMY, ALL, NONE }
     public enum DispelTypes { NONE, BASIC, STRONG }
+    public enum DamageSource { ATTACK, ABILITY }
 
     private final DamageTypes damageType;
     private final AbilityTypes abilityType;
@@ -142,9 +143,7 @@ public abstract class Ability {
 
     public void onCast(Hero hero) {} // no usages - delete?
 
-    public double onTakeDamage(Hero hero, double incomingDamage) {
-        return incomingDamage;
-    }
+    public double onTakeDamage(Hero hero, Hero attacker, double incomingDamage, DamageTypes damageType, DamageSource source) { return incomingDamage; }
 
     public void onEnemyDeath(Hero hero, Hero victim, double radius) {}
 

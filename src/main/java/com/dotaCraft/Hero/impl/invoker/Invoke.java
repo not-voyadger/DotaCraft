@@ -26,7 +26,7 @@ public class Invoke extends Ability {
         // WWW - EMP
         //SPELL_RECIPES.put("WWW", EMP::new);
         // WWQ - Tornado
-        //SPELL_RECIPES.put("WWQ", Tornado::new);
+        SPELL_RECIPES.put("WWQ", Tornado::new);
         // WWE - Alacrity
         //SPELL_RECIPES.put("WWE", Alacrity::new);
         // EEE - Sun Strike

@@ -52,13 +52,13 @@ public class DamageManager {
         if (targetHero != null) {
             Ability innate = targetHero.getInnateAbility();
             if (innate != null && innate.getAbilityLevel() > 0) {
-                finalDamage = innate.onTakeDamage(targetHero, finalDamage);
+                finalDamage = innate.onTakeDamage(targetHero, attacker, finalDamage, damageType, Ability.DamageSource.ATTACK);
             }
 
             for (int i = 0; i < 6; i++) {
                 Ability ability = targetHero.getAbilityInSlot(i);
                 if (ability != null && ability.getAbilityLevel() > 0) {
-                    finalDamage = ability.onTakeDamage(targetHero, finalDamage);
+                    finalDamage = ability.onTakeDamage(targetHero, attacker, finalDamage, damageType, Ability.DamageSource.ATTACK);
                 }
             }
         }
@@ -180,10 +180,15 @@ public class DamageManager {
         }
 
         if (targetHero != null) {
+            Ability innate = targetHero.getInnateAbility();
+            if (innate != null && innate.getAbilityLevel() > 0) {
+                finalDamage = innate.onTakeDamage(targetHero, attacker, finalDamage, damageType, Ability.DamageSource.ABILITY);
+            }
+
             for (int i = 0; i < 6; i++) {
                 Ability ability = targetHero.getAbilityInSlot(i);
                 if (ability != null && ability.getAbilityLevel() > 0) {
-                    finalDamage = ability.onTakeDamage(targetHero, finalDamage);
+                    finalDamage = ability.onTakeDamage(targetHero, attacker, finalDamage, damageType, Ability.DamageSource.ABILITY);
                 }
             }
         }
