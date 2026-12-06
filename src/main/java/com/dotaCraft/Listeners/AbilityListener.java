@@ -37,7 +37,7 @@ public class AbilityListener implements Listener {
         Hero hero = HeroManager.getHero(player);
         if (hero == null) return;
 
-        if (DotaCraft.getInstance().getMapTargetManager().isTargeting(player)) {
+        if (DotaCraft.getInstance().getMapTargetManager().isTargeting(player) || DotaCraft.getInstance().getTeleportManager().isSelecting(player)) {
             event.setCancelled(true);
             return;
         }
@@ -72,20 +72,22 @@ public class AbilityListener implements Listener {
 
         event.setCancelled(true);
 
-        if (com.dotaCraft.DotaCraft.getInstance().getMapTargetManager().isTargeting(player)) {
+        if (com.dotaCraft.DotaCraft.getInstance().getMapTargetManager().isTargeting(player) || com.dotaCraft.DotaCraft.getInstance().getTeleportManager().isSelecting(player)) {
             return;
         }
 
         PlayerBinds binds = getBinds(player);
         handleTrigger(hero, binds.getBindTarget(BindTrigger.PRESS_Q));
-        // Убрано открытие меню курьера, чтобы не сбивать каст
     }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onSwap(PlayerSwapHandItemsEvent event) {
         Player player = event.getPlayer();
 
-        if (DotaCraft.getInstance().getMapTargetManager().isTargeting(player)) { event.setCancelled(true); return; }
+        if (DotaCraft.getInstance().getMapTargetManager().isTargeting(player) || DotaCraft.getInstance().getTeleportManager().isSelecting(player)) {
+            event.setCancelled(true);
+            return;
+        }
 
         Hero hero = HeroManager.getHero(player);
         if (hero == null) return;

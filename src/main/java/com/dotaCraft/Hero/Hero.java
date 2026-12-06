@@ -724,7 +724,7 @@ public abstract class Hero {
     public double getProjectileSpeed() { return projectileSpeed; }
 
     public String getTeam() {
-        return "dire"; //temporary
+        return "radiant"; //temporary
     }
 
     public boolean isHeroDead() {

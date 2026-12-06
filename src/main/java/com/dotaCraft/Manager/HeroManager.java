@@ -54,6 +54,9 @@ public class HeroManager {
         if (DotaCraft.getInstance().getMapTargetManager() != null) {
             DotaCraft.getInstance().getMapTargetManager().cancelSession(player, false);
         }
+        if (DotaCraft.getInstance().getTeleportManager() != null) {
+            DotaCraft.getInstance().getTeleportManager().cancelSelection(player);
+        }
 
         unregisterHero(player);
 
@@ -72,6 +75,10 @@ public class HeroManager {
         }
         player.getInventory().setItem(8, qTriggerItem);
         player.getInventory().setHeldItemSlot(8);
+
+        if (DotaCraft.getInstance().getTeleportManager() != null) {
+            DotaCraft.getInstance().getTeleportManager().giveTpScrollToPlayer(player);
+        }
 
         if (heroBarManager != null) {
             heroBarManager.createBars(player, hero);
