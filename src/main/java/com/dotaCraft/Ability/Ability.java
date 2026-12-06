@@ -2,9 +2,12 @@ package com.dotaCraft.Ability;
 
 import com.dotaCraft.DotaCraft;
 import com.dotaCraft.Hero.Hero;
+import com.dotaCraft.Manager.HeroManager;
+import com.dotaCraft.Objective.Objective;
+import com.dotaCraft.Units.LaneCreep;
+import com.dotaCraft.Units.NeutralCreep;
 import com.dotaCraft.Utils.DotaUnits;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -137,6 +140,61 @@ public abstract class Ability {
     public double getRemainingCooldown() {
         long remaining = this.cooldownEndMillis - System.currentTimeMillis();
         return remaining > 0 ? remaining / 1000.0 : 0.0;
+    }
+
+    public boolean isValidTarget(Hero caster, Entity target) {
+        if (caster == null || !(target instanceof LivingEntity) || !target.isValid() || target.isDead()) {
+            return false;
+        }
+
+        if (target instanceof ArmorStand || target instanceof Display || target.hasMetadata("no_vision_check")) {
+            return false;
+        }
+
+        // Проверка на самого себя
+        if (target.equals(caster.getPlayer())) {
+            return this.targetType == TargetTypes.ALLY || this.targetType == TargetTypes.ALL;
+        }
+
+        String casterTeam = caster.getTeam();
+        String targetTeam = resolveEntityTeam(target);
+
+        if (targetTeam == null) {
+            return false;
+        }
+
+        boolean isAlly = casterTeam != null && casterTeam.equalsIgnoreCase(targetTeam);
+
+        return switch (this.targetType) {
+            case ENEMY -> !isAlly;
+            case ALLY -> isAlly;
+            case ALL -> true;
+            case NONE -> false;
+        };
+    }
+
+    private String resolveEntityTeam(Entity target) {
+        if (target instanceof Player targetPlayer) {
+            Hero targetHero = HeroManager.getHero(targetPlayer);
+            return targetHero != null ? targetHero.getTeam() : null;
+        }
+
+        LaneCreep laneCreep = DotaCraft.getInstance().getCreepLaneManager().getActiveLaneCreep(target);
+        if (laneCreep != null) {
+            return laneCreep.getTeam();
+        }
+
+        NeutralCreep neutralCreep = DotaCraft.getInstance().getNeutralManager().getActiveCreep(target.getUniqueId());
+        if (neutralCreep != null) {
+            return "neutral";
+        }
+
+        Objective objective = DotaCraft.getInstance().getObjectiveManager().getObjectiveByEntity(target);
+        if (objective != null) {
+            return objective.getTeam();
+        }
+
+        return null;
     }
 
     // ------ Event Hooks / Callbacks ------

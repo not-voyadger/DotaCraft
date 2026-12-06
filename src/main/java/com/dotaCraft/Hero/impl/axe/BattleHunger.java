@@ -4,6 +4,7 @@ import com.dotaCraft.Ability.Ability;
 import com.dotaCraft.DotaCraft;
 import com.dotaCraft.Hero.Hero;
 import com.dotaCraft.Manager.DamageManager;
+import com.dotaCraft.Units.LaneCreep;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
@@ -65,7 +66,7 @@ public class BattleHunger extends Ability {
                 player.getEyeLocation().getDirection(),
                 range,
                 0.5,
-                entity -> entity instanceof LivingEntity && !entity.equals(player)
+                entity -> this.isValidTarget(hero, entity)
         );
 
         if (result == null || !(result.getHitEntity() instanceof LivingEntity targetEntity)) {

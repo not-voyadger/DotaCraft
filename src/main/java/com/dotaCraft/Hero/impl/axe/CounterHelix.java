@@ -75,7 +75,7 @@ public class CounterHelix extends Ability {
                 BoundingBox searchBox = BoundingBox.of(axeLoc, radius, 2.5, radius);
 
                 for (Entity entity : world.getNearbyEntities(searchBox)) {
-                    if (entity instanceof LivingEntity && !(entity instanceof ArmorStand) && !entity.equals(player)) {
+                    if (entity instanceof LivingEntity && !(entity instanceof ArmorStand) && !entity.equals(player) && this.isValidTarget(hero, entity)) {
                         //TODO: animation here + sound
                         world.spawnEntity(axeLoc, EntityType.WIND_CHARGE);
                         DamageManager.dealDamage(hero, entity, getDamage(getAbilityLevel()), DamageTypes.PURE);

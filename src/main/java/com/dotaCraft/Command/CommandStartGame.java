@@ -1,6 +1,7 @@
 package com.dotaCraft.Command;
 
 import com.dotaCraft.DotaCraft;
+import com.dotaCraft.Objective.Rune;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.Bukkit;
