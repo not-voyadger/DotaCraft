@@ -38,4 +38,5 @@ usercache.json
 whitelist.json
 *.log
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.class
