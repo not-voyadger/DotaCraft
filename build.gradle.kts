@@ -1,4 +1,8 @@
 import java.net.URI
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
+import groovy.json.JsonSlurper
 
 plugins {
     id("java-library")
@@ -10,18 +14,8 @@ repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
 }
 
-val paperJar = rootProject.file("run/paper-26.2-129.jar")
-if (!paperJar.exists()) {
-    paperJar.parentFile.mkdirs()
-    val url = "https://api.papermc.io/v2/projects/paper/versions/26.2/builds/129/downloads/paper-26.2-129.jar"
-    URI(url).toURL().openStream().use { input ->
-        paperJar.outputStream().use { output -> input.copyTo(output) }
-    }
-}
-
 dependencies {
-    //compileOnly(zipTree(rootProject.file("run/paper-26.2-129.jar")))
-    compileOnly(zipTree(paperJar))
+    compileOnly(zipTree(rootProject.file("run/paper-26.2-129.jar")))
 
     compileOnly("com.google.guava:guava:33.0.0-jre")
     compileOnly("org.jetbrains:annotations:24.1.0")
