@@ -8,6 +8,7 @@ import com.dotaCraft.Item.Item;
 import com.dotaCraft.Manager.*;
 import com.dotaCraft.UI.MainHUD;
 import com.dotaCraft.Utils.DotaUnits;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -49,7 +50,7 @@ public abstract class Hero {
     private double currentMana;
     private double baseAttackTime = 1.7;
 
-    private long lastAttackTime = 0;
+    private int lastAttackTick = -10000;
 
     private double currentGold = 600.0;
 
@@ -258,17 +259,21 @@ public abstract class Hero {
         return 100.0 + getAgility() + speedFromItems + bonusAttackSpeedFromAbilities;
     }
 
-    public long getAttackIntervalMillis() {
+    public int getAttackIntervalTicks() {
         double attacksPerSecond = (getAttackSpeed() / 100.0) / getBaseAttackTime();
-        return (long) (1000.0 / attacksPerSecond);
+        return Math.max(1, (int) Math.round(20.0 / attacksPerSecond));
     }
 
     public boolean canAttack() {
-        return (System.currentTimeMillis() - lastAttackTime) >= getAttackIntervalMillis();
+        return (Bukkit.getCurrentTick() - lastAttackTick) >= getAttackIntervalTicks();
     }
 
     public void resetAttackCooldown() {
-        this.lastAttackTime = System.currentTimeMillis();
+        this.lastAttackTick = Bukkit.getCurrentTick();
+    }
+
+    public void clearAttackCooldown() {
+        this.lastAttackTick = -10000;
     }
 
     public void launchProjectile(Hero attacker, Entity target, double damage) {
@@ -724,7 +729,7 @@ public abstract class Hero {
     public double getProjectileSpeed() { return projectileSpeed; }
 
     public String getTeam() {
-        return "radiant"; //temporary
+        return "dire"; //temporary
     }
 
     public boolean isHeroDead() {

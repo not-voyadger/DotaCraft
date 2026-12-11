@@ -191,8 +191,6 @@ public class Tower extends Objective {
             destroyTower(baseBlock);
         }
 
-        destroyTower(baseBlock);
-
         super.onDeath(killer, isDenied);
     }
 

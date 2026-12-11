@@ -56,10 +56,10 @@ public class Exort extends Ability {
     }
 
     public void updateStats(Hero hero) {
-        hero.setMainDamage(hero.getMainDamage() + getCurrentHandDamageBonus());
+        hero.setMainDamage(getCurrentHandDamageBonus());
     }
 
     public void clearStats(Hero hero) {
-        hero.setMainDamage(hero.getMainDamage() - getCurrentHandDamageBonus());
+        hero.setMainDamage(-getCurrentHandDamageBonus());
     }
 }

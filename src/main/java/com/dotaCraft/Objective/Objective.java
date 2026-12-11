@@ -3,6 +3,7 @@ package com.dotaCraft.Objective;
 import com.dotaCraft.Hero.Hero;
 import com.dotaCraft.Manager.DamageManager;
 import com.dotaCraft.Manager.sources.VisionSource;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -69,6 +70,8 @@ public abstract class Objective implements VisionSource {
         double finalDamage = rawDamage * (1.0 - armorReduction);
 
         this.currentHealth = Math.max(0, this.currentHealth - finalDamage);
+
+        Bukkit.broadcastMessage("§e[DEBUG Tower] " + getName() + " took " + finalDamage + " dmg from " + (attacker != null ? attacker.getHeroName() : "NULL/CREEP"));
         updateNameTag();
 
         if (this.currentHealth <= 0) {

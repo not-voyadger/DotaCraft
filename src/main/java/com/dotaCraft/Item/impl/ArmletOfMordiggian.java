@@ -48,13 +48,13 @@ public class ArmletOfMordiggian extends Item {
         if (active) {
             if (activeUsers.add(uuid)) {
                 IconManager.spawnPositiveIcon(player, ARMLET_ICON);
-                hero.setMainDamage(hero.getMainDamage() + 35);
+                hero.setMainDamage(35);
                 // TODO: +25 strength, +4 armor
                 startArmletCycle(player);
             }
         } else {
             if (activeUsers.remove(uuid)) {
-                hero.setMainDamage(hero.getMainDamage() - 35);
+                hero.setMainDamage(-35);
                 // TODO: -25 strength, -4 armor
                 IconManager.removePositiveIcon(player, ARMLET_ICON);
             }
