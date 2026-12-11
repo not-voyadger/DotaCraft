@@ -20,6 +20,7 @@ jobs:
         run: |
           mkdir -p run
           gh release download deps-v1 -p "paper-26.2-129.jar" -D run/
+          gh release download deps-v1 -p "*ModelEngine*.jar" -D libs/
 
       - name: Set up JDK 21 (for Gradle) and JDK 25 (for Toolchain)
         uses: actions/setup-java@v4
