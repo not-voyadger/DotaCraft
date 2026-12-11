@@ -21,11 +21,13 @@ jobs:
           mkdir -p run
           gh release download deps-v1 -p "paper-26.2-129.jar" -D run/
 
-      - name: Set up JDK 25
+      - name: Set up JDK 21 (for Gradle) and JDK 25 (for Toolchain)
         uses: actions/setup-java@v4
         with:
-          java-version: '25'
-          distribution: 'temurin'
+            java-version: |
+              25
+              21
+            distribution: 'temurin'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
